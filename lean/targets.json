@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-192804-30BE-LargeOddIntegersAreSquarefreePlusPowerOfTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is every sufficiently large odd positive integer the sum of a squarefree positive integer and a power of two? Equivalently, does there exist $N\\in\\mathbb{N}$ such that for every odd $n\\ge N$ there exist a squarefree positive integer $s$ and an integer $k\\ge 0$ with\n$n=s+2^k$",
+          "title": "Erdős’s question on representing large odd integers as a squarefree number plus a power of two",
+          "value": "The statement asks whether the positive squarefree integers and the powers of two together represent every odd integer beyond a single threshold."
+        },
+        "zh": {
+          "statement": "每个充分大的正奇数能否写成一个无平方因子的正整数与一个二的幂之和？等价地，是否存在 $N\\in\\mathbb{N}$，使得对每个满足 $n\\ge N$ 的奇数 $n$，都存在无平方因子的正整数 $s$ 和满足 $k\\ge 0$ 的整数 $k$，使\n$n=s+2^k$",
+          "title": "Erdős 关于充分大奇数的无平方因子数与二的幂表示问题",
+          "value": "这个命题检验无平方因子的正整数与二的幂之和能否覆盖同一个阈值以上的全部奇数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Problems and Results on Combinatorial Number Theory III (1977), p. 50, section 3, first squarefree question. The convention permitting exponent zero is explicit on p. 96 of A Survey of Problems in Combinatorial Number Theory (1980).",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the question. Christian Hercher verified a finite range by computation. Andrew Granville and Kannan Soundararajan related the stronger all-odd-integers version to non-Wieferich primes. Shen Harman and Dana Paquin studied a class of primes, and Yuchen Ding proved an almost-every-real-base variant.",
+        "revision": "b416ed8c6017d55b06711522ec9564aacc578070",
+        "sha256": "58a2a30c36cfa8ea6152aca6bae58a9250948f76be03c0b6df440735a9203ba0"
+      },
+      "state": "preparing",
+      "target_digest": "65642e54e7e981c489e167f2b6fea56cd62b8aa6344f7849f1ca7d50bd2be168"
+    }
+  }
 }
