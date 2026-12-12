@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An odd input equal to N qualifies. If a formulation starts strictly above a bound B, then a natural threshold of B plus one realizes it. Any working threshold can be increased.",
+      "clause": "threshold",
+      "conclusion": "A single threshold makes every qualifying input representable if and only if the eventual representation condition holds.",
+      "definitions": "For the naturals, being true eventually at atTop means being true for all n at or above some natural lower bound. This is the meaning of the source phrase sufficiently large.",
+      "dependencies": "The equivalence with the cached upstream formulation uses the characterization of eventuality at Nat atTop by a lower bound, as illustrated by its eventuality implication.",
+      "hypotheses": "For a chosen N, the premises N ≤ n and Odd n select exactly the odd natural numbers at or above the threshold.",
+      "nonvacuity": "For each N, the input 2N+1 is odd and at least N. Hence no choice of threshold removes all cases from the universal quantifier.",
+      "quantifiers": "The existential quantifier over N precedes the universal quantifier over n. The two representation witnesses are inside the scope of n and can therefore vary with the input.",
+      "scope_and_credit": "This outer quantifier order records the first squarefree question on Erdős's 1977 page 50. Ruling out every possible threshold requires unboundedly many exceptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is even and is outside the tested inputs. One is odd but can be excluded by a threshold of at least two. Negative integers fall outside the natural inputs and cannot affect any sufficiently large tail.",
+      "clause": "odd-input",
+      "conclusion": "Each odd natural at or above the threshold must admit the specified representation. The implication places no representation obligation on even inputs.",
+      "definitions": "A natural n is odd precisely when it is twice a natural number plus one. Consequently every odd n in this domain is a positive integer.",
+      "dependencies": "The parity condition is Mathlib's Odd specialized to natural numbers. The bound uses the natural order shown in the frozen declaration.",
+      "hypotheses": "The Chinese wording restricts n to odd numbers satisfying the lower bound. The Lean arrows require both of those premises before invoking existence of a representation.",
+      "nonvacuity": "Odd inputs continue to occur beyond every threshold, and both parities occur arbitrarily high. The parity premise therefore selects a proper unbounded subset of the natural tail.",
+      "quantifiers": "After the threshold has been fixed, n ranges universally over the naturals. Oddness is a premise on each input, and the representation witnesses are subsequently chosen for that input.",
+      "scope_and_credit": "The premise preserves Erdős's restriction to odd integers. A later question about all integers outside the multiples of four also includes even integers congruent to two modulo four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One is squarefree because no prime square divides it. Zero fails the test. The definition admits even squarefree numbers such as six.",
+      "clause": "squarefree-summand",
+      "conclusion": "A usable witness s satisfies the stated property for every prime and participates in the same sum equation. Avoidance for a chosen finite set of primes alone gives a weaker predicate on s.",
+      "definitions": "Mathlib's Nat.squarefree_iff_prime_squarefree identifies Squarefree s with the condition that p times p does not divide s for each natural prime p. This is the prime-square definition in the manuscript.",
+      "dependencies": "The imported Mathlib natural prime-square criterion supplies the equivalence. The identity that p squared equals p times p connects the two written divisibility conditions.",
+      "hypotheses": "Lean types s as a natural number. The squarefree predicate forces it to be nonzero because four divides zero and two is prime. Hence s is a positive squarefree integer.",
+      "nonvacuity": "The predicate holds for one and six and fails for four. It admits valid witnesses while imposing an actual divisibility condition.",
+      "quantifiers": "The witness s is existential for each admissible n. Once chosen, it must avoid divisibility by the square of every prime simultaneously.",
+      "scope_and_credit": "This clause formalizes Erdős's squarefree summand. His subsequent finite-prime question relaxes the condition and is a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint 2^k equal to n would leave zero for s and is excluded by squarefreeness. For example, k equal to zero is admissible at n equal to seven with squarefree s equal to six.",
+      "clause": "exponent",
+      "conclusion": "The displayed sum can use one as its power of two. A successful witness has 1 ≤ 2^k < n, so every admitted power meets the bounds in the 1980 restatement.",
+      "definitions": "The term 2 ^ k denotes an ordinary integral power of two with exponent k. Taking k equal to zero yields one.",
+      "dependencies": "Natural exponentiation has the zero-exponent identity. The 1980 source's explicit lower bound of one on the power supplies the historical convention.",
+      "hypotheses": "The requirement that the exponent be a nonnegative integer is built into the natural type of k. The power is bounded above by n through the equation and positivity of s.",
+      "nonvacuity": "The exponent domain accommodates k equal to zero as in seven equals six plus one, and k equal to one as in seven equals five plus two. Both alternatives have squarefree positive remainders.",
+      "quantifiers": "There is a natural exponent k for each eligible n, and its choice is made with the squarefree summand. The quantifier allows any natural exponent satisfying the equation.",
+      "scope_and_credit": "Erdős's 1980 page 96 permits the zeroth power. Hercher's positive-exponent witnesses in a finite range also satisfy the reviewed exponent domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality implies s is the positive difference between n and the chosen power, so there is no artifact from truncated natural subtraction. If k is positive, s is odd. If k is zero, s is even. The manuscript allows both cases.",
+      "clause": "representation",
+      "conclusion": "A witness of the conjunction gives an exact representation by one squarefree positive number and one power of two. Any such representation supplies those same two witnesses for the conjunction.",
+      "definitions": "The squarefree condition applies to the same natural s used in the sum. The equation n = s + 2 ^ k is the source's sum after commuting the two terms.",
+      "dependencies": "The equivalence of summand order uses commutativity of natural addition. The imported squarefree characterization supplies the positivity used to interpret the difference.",
+      "hypotheses": "The only input restrictions inherited by this clause are the lower bound and oddness. Membership in the squarefree naturals is a condition on the witness s.",
+      "nonvacuity": "For every positive k the odd input 2^k+1 has s equal to one, so the representation relation holds at arbitrarily large inputs. The universal quantifier requires it at every odd input beyond the threshold.",
+      "quantifiers": "For each odd n in the tail, the existential pair s and k must satisfy the conjunction together. The proposition asks for at least one pair and allows several pairs for the same n.",
+      "scope_and_credit": "This is the one-power representation in Erdős's first squarefree question. Finite computations and theorems about several powers or about a density-one set do not discharge this existence requirement at every input on a tail.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dbc8d55d60222032d1b7cf341033b1ddcbce37e0c8ccf6a048b3f24b218d6b5a",
+  "repository": "lean4human/L4H-20261212-192804-30BE-LargeOddIntegersAreSquarefreePlusPowerOfTwo",
+  "reviewer_operation": "site-review-fA27Uf_j6s1oOMccIwDxH9oP2f_kzrE8TISUXG04LNo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős's first squarefree question in section 3 on printed page 50 of the 1977 paper asks about every sufficiently large odd integer of the form two to an integer power plus a squarefree summand. The following sentence separately asks whether an odd exception exists. The 1980 survey, printed page 96, separately asks whether there are infinitely many exceptions and whether any exception exists. There it explicitly allows one as the power of two. The remainder is positive whenever it is squarefree, since the stated upper bound on the power gives a nonnegative remainder and zero fails squarefreeness. This identifies both the exponent convention and the positive squarefree domain. The reviewed proposition is true exactly when the 1977 first question has a positive answer. In classical logic its negation gives, for each threshold, an odd integer at or above it with no acceptable pair of witnesses. This is equivalent to infinitely many exceptional positive odd integers, since every bounded subset of the naturals is finite. [1977 paper](https://users.renyi.hu/~p_erdos/1977-27.pdf#page=8) [1980 survey](https://users.renyi.hu/~p_erdos/1980-03.pdf#page=8)\n\nThe cached Bloom index records informal status open as of 14 March 2026. The frozen Formal Conjectures upstream module phrases the same question as eventuality at the natural atTop filter and uses a proof placeholder for the main declaration. Its implication from the all-odd version establishes a relation between the two propositions. Hercher's Theorem 5 checks odd inputs strictly between one and the fiftieth power of two using positive exponents. This gives cases of the representation, while a finite upper bound gives no tail bound. Granville and Soundararajan connect the stronger all-odd version above one with non-Wieferich primes. Their conditional density result, as summarized by Ding, leaves room for infinitely many exceptional inputs. Harman and Paquin restrict inputs to one class of primes and still state cofiniteness there as Conjecture 3. Ding's Theorem 1.6 proves density one for almost every real base. A specified base may belong to the exceptional set of bases, and density one allows infinitely many missing inputs. In the literature examined through Ding's version dated 1 December 2026, I found no unconditional proof or disproof of the full cofinite question. The same-revision administrative record appropriately registers an open question and carries no complete-solution citation. [Bloom index](https://www.erdosproblems.com/11#content) [Hercher, Theorem 5](https://arxiv.org/html/2411.01964v1#Thmtheorem5) [Granville and Soundararajan](https://doi.org/10.1023/A:1009786614584) [Harman and Paquin, Conjecture 3](https://arxiv.org/html/2610.07214v1#Thmconjecture3) [Ding, introduction and Theorem 1.6](https://arxiv.org/html/2503.22700v6#S1.Thmtheorem6)\n\nThe frozen English and Chinese statements and assumptions agree with their decoded administrative fields. All ten English and twelve Chinese inline expressions render under the supplied KaTeX 0.19.1 with strict parsing. The compared Lean bytes match the recorded SHA-256 digest.",
+  "source_digest": "267cd96f80e14584f735d798b07d0d98133d12b0bc606aed21c5bf6426b31c64",
+  "target_id": "proposition"
+}

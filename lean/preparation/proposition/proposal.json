@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "does there exist $N\\in\\mathbb{N}$ such that for every odd $n\\ge N$",
+      "id": "threshold",
+      "lean_fragment": "∃ N : ℕ, ∀ n : ℕ, N ≤ n → Odd n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个满足 $n\\ge N$ 的奇数 $n$",
+      "id": "odd-input",
+      "lean_fragment": "∀ n : ℕ, N ≤ n → Odd n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer $s$ is squarefree if $p^2\\nmid s$ for every prime $p$.",
+      "id": "squarefree-summand",
+      "lean_fragment": "∃ s k : ℕ, Squarefree s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The power of two may be $2^0=1$.",
+      "id": "exponent",
+      "lean_fragment": "k : ℕ, Squarefree s ∧ n = s + 2 ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "都存在无平方因子的正整数 $s$ 和满足 $k\\ge 0$ 的整数 $k$，使\n$n=s+2^k$",
+      "id": "representation",
+      "lean_fragment": "∃ s k : ℕ, Squarefree s ∧ n = s + 2 ^ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-44e7308153dd737810842dd2411c7391c9d644fd",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition makes the single threshold and the choices available for each odd integer explicit. It lets a proof establish eventual coverage and a disproof establish arbitrarily large exceptions.",
+      "credit": "Paul Erdős posed the question. Christian Hercher verified a finite range. Andrew Granville and Kannan Soundararajan related the all-odd-integers version above one to Wieferich primes. Shen Harman and Dana Paquin studied a residue class of primes, and Yuchen Ding studied the corresponding question for almost every real base.",
+      "motivation": "The powers of two form a sparse sequence. Erdős asked whether adding positive squarefree integers to this sequence covers every odd integer from some point onward.",
+      "statement": "Is every sufficiently large odd positive integer the sum of a squarefree positive integer and a power of two? Equivalently, does there exist $N\\in\\mathbb{N}$ such that for every odd $n\\ge N$ there exist a squarefree positive integer $s$ and an integer $k\\ge 0$ with\n$n=s+2^k$",
+      "title": "Erdős’s question on representing large odd integers as a squarefree number plus a power of two"
+    },
+    "zh": {
+      "contribution": "Lean 命题明确写出统一阈值及每个奇数可选的两个加数。证明可确立阈值后的覆盖，否证可确立存在任意大的例外。",
+      "credit": "Paul Erdős 提出了这个问题。Christian Hercher 验证了一个有限范围。Andrew Granville 和 Kannan Soundararajan 将大于一的所有奇数的版本与 Wieferich 素数联系起来。Shen Harman 和 Dana Paquin 研究了一个素数剩余类，Yuchen Ding 研究了几乎所有实数底数的相应问题。",
+      "motivation": "二的幂在正整数中很稀疏。Erdős 问，把无平方因子的正整数与二的幂相加，能否覆盖越过某个阈值后的每一个奇数。",
+      "statement": "每个充分大的正奇数能否写成一个无平方因子的正整数与一个二的幂之和？等价地，是否存在 $N\\in\\mathbb{N}$，使得对每个满足 $n\\ge N$ 的奇数 $n$，都存在无平方因子的正整数 $s$ 和满足 $k\\ge 0$ 的整数 $k$，使\n$n=s+2^k$",
+      "title": "Erdős 关于充分大奇数的无平方因子数与二的幂表示问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-192804-30BE-LargeOddIntegersAreSquarefreePlusPowerOfTwo",
+  "review_scope": {
+    "boundary_cases": "If n equals the threshold and is odd, the implication applies. Requiring n strictly above a threshold would give the same existential tail property after increasing the threshold by one. The possible failure at one is absorbed by choosing a threshold of at least two. A successful representation always has 2^k < n, since s is positive.",
+    "correspondence": {
+      "conclusion": "For each admissible n there are natural witnesses s and k with s squarefree and n equal to s plus the kth power of two. Addition in the source uses the reverse summand order, which gives the same equation by commutativity.",
+      "correspondence": "A source threshold and its witnesses supply the Lean binders directly. In the other direction, Squarefree s supplies positive squarefreeness and the type of k supplies a nonnegative integral exponent. The equality then gives a source representation. The cached Formal Conjectures statement expresses the same tail condition via eventuality at Nat atTop.",
+      "definitions": "Odd n asserts integer parity on the naturals. For a natural s, Mathlib's prime-square criterion for Squarefree s is that p times p fails to divide s for every prime p. In particular zero is excluded and one is allowed.",
+      "hypotheses": "One natural threshold is chosen before the natural input n. The only restrictions on the input at that threshold are n at least N and n odd. Odd naturals are positive.",
+      "reviewer": "site-review-fA27Uf_j6s1oOMccIwDxH9oP2f_kzrE8TISUXG04LNo",
+      "scope": "This is the cofinite odd-integer question assigned number eleven by Bloom. Its negation gives an odd exception above every threshold. Erdős's next sentence asks about any single exception, and the following paragraph asks about avoiding the squares of a prescribed finite set of primes. Those questions have their own quantifiers and lie outside this target. [Erdős problem 11](https://www.erdosproblems.com/11#content)",
+      "source_statement": "In section 3 on printed page 50 of Problems and Results on Combinatorial Number Theory III (1977), Erdős asks, “Is it true that every sufficiently large odd integer is of the form 2^k + θ where θ is squarefree?” His 1980 survey restates the same cofinite question through its negation on printed page 96 and permits 1 ≤ 2^u ≤ n. [1977 paper](https://users.renyi.hu/~p_erdos/1977-27.pdf#page=8) [1980 survey](https://users.renyi.hu/~p_erdos/1980-03.pdf#page=8)"
+    },
+    "dependencies": "The frozen declaration defines a proposition using Mathlib's naturals, oddness and squarefreeness, with the ordinary natural order, addition and exponentiation. The correspondence uses the prime-square criterion and the natural atTop characterization when comparing with Formal Conjectures. The cited computations and conditional results supply historical context.",
+    "domains": "The threshold, input, squarefree summand and exponent all range over naturals. Oddness gives positivity of the input, and the squarefree predicate gives positivity of the summand. The natural exponent includes zero.",
+    "nonvacuity": "For every natural N, the odd natural 2N+1 satisfies the threshold condition. Representable odd inputs are also unbounded, since 2^k+1 has the witness s equal to one for every k at least one. Universal coverage beyond a threshold remains the claim to settle.",
+    "preparer": "site-publication-44e7308153dd737810842dd2411c7391c9d644fd",
+    "reviewer": "site-review-fA27Uf_j6s1oOMccIwDxH9oP2f_kzrE8TISUXG04LNo",
+    "source_sha256": "267cd96f80e14584f735d798b07d0d98133d12b0bc606aed21c5bf6426b31c64",
+    "target_digest": "65642e54e7e981c489e167f2b6fea56cd62b8aa6344f7849f1ca7d50bd2be168"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Problems and Results on Combinatorial Number Theory III (1977), p. 50, section 3, first squarefree question. The convention permitting exponent zero is explicit on p. 96 of A Survey of Problems in Combinatorial Number Theory (1980).",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the question. Christian Hercher verified a finite range by computation. Andrew Granville and Kannan Soundararajan related the stronger all-odd-integers version to non-Wieferich primes. Shen Harman and Dana Paquin studied a class of primes, and Yuchen Ding proved an almost-every-real-base variant.",
+    "revision": "44e7308153dd737810842dd2411c7391c9d644fd",
+    "sha256": "267cd96f80e14584f735d798b07d0d98133d12b0bc606aed21c5bf6426b31c64"
+  },
+  "source_digest": "267cd96f80e14584f735d798b07d0d98133d12b0bc606aed21c5bf6426b31c64",
+  "sources": {
+    "README.md": {
+      "sha256": "267cd96f80e14584f735d798b07d0d98133d12b0bc606aed21c5bf6426b31c64"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ N : ℕ, ∀ n : ℕ, N ≤ n → Odd n → ∃ s k : ℕ, Squarefree s ∧ n = s + 2 ^ k\n)\n",
+    "state": "preparing",
+    "target_digest": "65642e54e7e981c489e167f2b6fea56cd62b8aa6344f7849f1ca7d50bd2be168"
+  },
+  "target_id": "proposition"
+}
