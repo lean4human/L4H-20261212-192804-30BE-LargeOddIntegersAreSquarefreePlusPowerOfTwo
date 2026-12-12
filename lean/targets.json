@@ -31,8 +31,8 @@
         "locator": "Problems and Results on Combinatorial Number Theory III (1977), p. 50, section 3, first squarefree question. The convention permitting exponent zero is explicit on p. 96 of A Survey of Problems in Combinatorial Number Theory (1980).",
         "path": "README.md",
         "prior_credit": "Paul Erdős posed the question. Christian Hercher verified a finite range by computation. Andrew Granville and Kannan Soundararajan related the stronger all-odd-integers version to non-Wieferich primes. Shen Harman and Dana Paquin studied a class of primes, and Yuchen Ding proved an almost-every-real-base variant.",
-        "revision": "b416ed8c6017d55b06711522ec9564aacc578070",
-        "sha256": "58a2a30c36cfa8ea6152aca6bae58a9250948f76be03c0b6df440735a9203ba0"
+        "revision": "44e7308153dd737810842dd2411c7391c9d644fd",
+        "sha256": "267cd96f80e14584f735d798b07d0d98133d12b0bc606aed21c5bf6426b31c64"
       },
       "state": "preparing",
       "target_digest": "65642e54e7e981c489e167f2b6fea56cd62b8aa6344f7849f1ca7d50bd2be168"
