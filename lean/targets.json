@@ -24,6 +24,30 @@
           "value": "这个命题检验无平方因子的正整数与二的幂之和能否覆盖同一个阈值以上的全部奇数。"
         }
       },
+      "review": {
+        "boundary_cases": "If n equals the threshold and is odd, the implication applies. Requiring n strictly above a threshold would give the same existential tail property after increasing the threshold by one. The possible failure at one is absorbed by choosing a threshold of at least two. A successful representation always has 2^k < n, since s is positive.",
+        "correspondence": {
+          "conclusion": "For each admissible n there are natural witnesses s and k with s squarefree and n equal to s plus the kth power of two. Addition in the source uses the reverse summand order, which gives the same equation by commutativity.",
+          "correspondence": "A source threshold and its witnesses supply the Lean binders directly. In the other direction, Squarefree s supplies positive squarefreeness and the type of k supplies a nonnegative integral exponent. The equality then gives a source representation. The cached Formal Conjectures statement expresses the same tail condition via eventuality at Nat atTop.",
+          "definitions": "Odd n asserts integer parity on the naturals. For a natural s, Mathlib's prime-square criterion for Squarefree s is that p times p fails to divide s for every prime p. In particular zero is excluded and one is allowed.",
+          "hypotheses": "One natural threshold is chosen before the natural input n. The only restrictions on the input at that threshold are n at least N and n odd. Odd naturals are positive.",
+          "reviewer": "site-review-fA27Uf_j6s1oOMccIwDxH9oP2f_kzrE8TISUXG04LNo",
+          "scope": "This is the cofinite odd-integer question assigned number eleven by Bloom. Its negation gives an odd exception above every threshold. Erdős's next sentence asks about any single exception, and the following paragraph asks about avoiding the squares of a prescribed finite set of primes. Those questions have their own quantifiers and lie outside this target. [Erdős problem 11](https://www.erdosproblems.com/11#content)",
+          "source_statement": "In section 3 on printed page 50 of Problems and Results on Combinatorial Number Theory III (1977), Erdős asks, “Is it true that every sufficiently large odd integer is of the form 2^k + θ where θ is squarefree?” His 1980 survey restates the same cofinite question through its negation on printed page 96 and permits 1 ≤ 2^u ≤ n. [1977 paper](https://users.renyi.hu/~p_erdos/1977-27.pdf#page=8) [1980 survey](https://users.renyi.hu/~p_erdos/1980-03.pdf#page=8)"
+        },
+        "dependencies": "The frozen declaration defines a proposition using Mathlib's naturals, oddness and squarefreeness, with the ordinary natural order, addition and exponentiation. The correspondence uses the prime-square criterion and the natural atTop characterization when comparing with Formal Conjectures. The cited computations and conditional results supply historical context.",
+        "domains": "The threshold, input, squarefree summand and exponent all range over naturals. Oddness gives positivity of the input, and the squarefree predicate gives positivity of the summand. The natural exponent includes zero.",
+        "evidence": {
+          "audit_sha256": "fa44df407398bec6b1d671d46bc2a12e3d2417c8f0820dde0b72a6bed16ffb4b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dbc8d55d60222032d1b7cf341033b1ddcbce37e0c8ccf6a048b3f24b218d6b5a"
+        },
+        "nonvacuity": "For every natural N, the odd natural 2N+1 satisfies the threshold condition. Representable odd inputs are also unbounded, since 2^k+1 has the witness s equal to one for every k at least one. Universal coverage beyond a threshold remains the claim to settle.",
+        "preparer": "site-publication-44e7308153dd737810842dd2411c7391c9d644fd",
+        "reviewer": "site-review-fA27Uf_j6s1oOMccIwDxH9oP2f_kzrE8TISUXG04LNo",
+        "source_sha256": "267cd96f80e14584f735d798b07d0d98133d12b0bc606aed21c5bf6426b31c64",
+        "target_digest": "65642e54e7e981c489e167f2b6fea56cd62b8aa6344f7849f1ca7d50bd2be168"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "44e7308153dd737810842dd2411c7391c9d644fd",
         "sha256": "267cd96f80e14584f735d798b07d0d98133d12b0bc606aed21c5bf6426b31c64"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "65642e54e7e981c489e167f2b6fea56cd62b8aa6344f7849f1ca7d50bd2be168"
     }
   }
